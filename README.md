@@ -166,6 +166,23 @@ cp adapters/opencode/opencode.jsonc /path/to/your/project/opencode.jsonc
 cp adapters/claude/CLAUDE.md /path/to/your/project/CLAUDE.md
 ```
 
+**For Hermes Agent:**
+```bash
+# Copy the project context file
+cp adapters/hermes/HERMES.md /path/to/your/project/HERMES.md
+
+# Copy configuration to Hermes config directory
+cp adapters/hermes/config.yaml ~/.hermes/config.yaml
+
+# Copy secrets template and add your OpenRouter API key
+cp adapters/hermes/.env.example ~/.hermes/.env
+
+# Copy skills to Hermes skills directory
+cp -r adapters/hermes/skills/sdlc ~/.hermes/skills/
+```
+
+Then start Hermes: `hermes chat`
+
 ### 3. Start a Project
 ```
 /start --stack dotnet,angular Build a habit tracking app with daily check-ins
@@ -227,6 +244,7 @@ The coordinator will:
 |--------|---------|------|
 | `opencode/` | OpenCode | `opencode.jsonc` |
 | `claude/` | Claude Code | `CLAUDE.md` |
+| `hermes/` | Hermes Agent | `HERMES.md`, `config.yaml`, `.env.example`, `skills/` |
 
 ## Supported Stack Combinations
 
