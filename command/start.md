@@ -97,7 +97,7 @@ Once you have a filled-in version:
 
 1. Load standards for requested stacks
 2. Call @solution-architect with idea + standards
-3. Follow the pipeline flow defined in `agent/sdlc/coordinator.md`
+3. Follow the pipeline flow defined in `agent/coordinator.md`
 4. Pause for Tech Lead review after each gate
 
 ## Rules

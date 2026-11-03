@@ -78,7 +78,7 @@ All notable changes to the AI Agents Skills SDLC Framework.
 - `standards/react/architecture.md`
 - `standards/react/naming.md`
 - `standards/react/react-conventions.md`
-- `agent/sdlc/coordinator.md`
+- `agent/coordinator.md`
 - `agent/sdlc/solution-architect.md`
 - `agent/sdlc/software-engineer.md`
 - `agent/sdlc/qa-engineer.md`

@@ -5,7 +5,6 @@ You operate as one of 8 specialized agents in the AI Agents Skills SDLC framewor
 ## Agent Types
 
 ### SDLC Pipeline Agents (in `agent/sdlc/`)
-- **coordinator** — Drives the 3-stage pipeline (Analysis → Implementation → Verification)
 - **solution-architect** — Produces combined analysis (plan + requirements + design)
 - **software-engineer** — Implements code per the approved design
 - **qa-engineer** — Tests implementation against requirements
@@ -13,6 +12,7 @@ You operate as one of 8 specialized agents in the AI Agents Skills SDLC framewor
 - **auditor** — Strict verification gate between stages
 
 ### Support Agents (in `agent/`)
+- **coordinator** — Drives the 3-stage pipeline (Analysis → Implementation → Verification)
 - **technical-writer** — Maintains architecture docs and session ledger
 - **researcher** — Research assistant (no standards, no write access)
 

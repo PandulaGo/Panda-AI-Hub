@@ -27,7 +27,7 @@
   "agent": {
     // ----- Built-in agent override --------------------------------------
     "plan": {
-      "model": "opencode-go/big-pickle"
+      "model": "opencode-go/beam-free"
     },
 
     // ----- SDLC Pipeline Agents ----------------------------------------
@@ -35,14 +35,14 @@
     // Coordinator — drives the pipeline
     "coordinator": {
       "mode": "primary",
-      "model": "opencode-go/big-pickle",
-      "prompt": "{file:./agent/sdlc/coordinator.md}"
+      "model": "opencode-go/beam-free",
+      "prompt": "{file:./agent/coordinator.md}"
     },
 
     // Solution Architect — Analysis stage (plan + requirements + design)
     "solution-architect": {
       "mode": "subagent",
-      "model": "opencode-go/deepseek-v4-pro",
+      "model": "opencode-go/qwen3.6-plus",
       "prompt": "{file:./agent/sdlc/solution-architect.md}",
       "tools": { "write": true, "edit": false, "bash": false }
     },
@@ -50,7 +50,7 @@
     // Software Engineer — Implementation stage
     "software-engineer": {
       "mode": "subagent",
-      "model": "opencode-go/big-pickle",
+      "model": "opencode-go/beam-free",
       "prompt": "{file:./agent/sdlc/software-engineer.md}",
       "tools": { "write": true, "edit": true, "bash": true }
     },
@@ -58,7 +58,7 @@
     // QA Engineer — Verification stage
     "qa-engineer": {
       "mode": "subagent",
-      "model": "opencode-go/big-pickle",
+      "model": "opencode-go/deepseek-v4.1-flash",
       "prompt": "{file:./agent/sdlc/qa-engineer.md}",
       "tools": { "write": true, "edit": true, "bash": true }
     },
@@ -66,7 +66,7 @@
     // Release Engineer — Maintenance stage
     "release-engineer": {
       "mode": "subagent",
-      "model": "opencode-go/big-pickle",
+      "model": "opencode-go/beam-free",
       "prompt": "{file:./agent/sdlc/release-engineer.md}",
       "tools": { "write": true, "edit": true, "bash": true }
     },
@@ -74,7 +74,7 @@
     // Auditor — Verification gate for Analysis stage
     "auditor": {
       "mode": "subagent",
-      "model": "opencode-go/big-pickle",
+      "model": "opencode-go/beam-free",
       "prompt": "{file:./agent/sdlc/auditor.md}",
       "tools": { "write": false, "edit": false, "bash": false }
     },
@@ -84,7 +84,7 @@
     // Technical Writer — Documentation sync
     "technical-writer": {
       "mode": "primary",
-      "model": "opencode-go/big-pickle",
+      "model": "opencode-go/beam-free",
       "temperature": 0.2,
       "permission": {
         "read": "allow",
@@ -97,7 +97,7 @@
     // Researcher — Research and learning
     "researcher": {
       "mode": "primary",
-      "model": "opencode-go/big-pickle",
+      "model": "opencode-go/beam-free",
       "prompt": "{file:./agent/researcher.md}",
       "tools": { "write": false, "edit": false, "bash": false, "webfetch": true }
     }

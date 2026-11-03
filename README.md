@@ -203,7 +203,7 @@ The coordinator will:
 ### Agents (`agent/`)
 | File | Agent | Purpose |
 |------|-------|---------|
-| `sdlc/coordinator.md` | @coordinator | Pipeline driver |
+| `coordinator.md` | @coordinator | Pipeline driver |
 | `sdlc/solution-architect.md` | @solution-architect | Analysis stage |
 | `sdlc/software-engineer.md` | @software-engineer | Implementation |
 | `sdlc/qa-engineer.md` | @qa-engineer | Testing |

@@ -142,11 +142,11 @@ Once you have a filled-in version:
 1. Load standards for requested stacks:
    - Always load `standards/universal/*`
    - Load stack-specific standards based on `--stack` flag
-2. Read `agent/sdlc/solution-architect.md` and `agent/sdlc/coordinator.md`
+2. Read `agent/sdlc/solution-architect.md` and `agent/coordinator.md`
 3. Run @solution-architect with idea + standards → produces `analysis.md`
 4. Run @auditor gate on analysis
 5. Pause for Tech Lead review
-6. Follow the pipeline flow in `agent/sdlc/coordinator.md`
+6. Follow the pipeline flow in `agent/coordinator.md`
 7. Pause for Tech Lead approval after each stage
 
 ## Pitfalls

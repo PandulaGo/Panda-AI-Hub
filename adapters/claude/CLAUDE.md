@@ -10,7 +10,7 @@ Copy this file to your project root as `CLAUDE.md`.
 #### @coordinator
 Coordinates the SDLC pipeline through Analysis, Implementation, and Verification stages.
 - Mode: Primary agent
-- Reads: `agent/sdlc/coordinator.md`
+- Reads: `agent/coordinator.md`
 - Never writes code — delegates to stage agents
 
 #### @solution-architect
