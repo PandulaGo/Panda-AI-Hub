@@ -6,7 +6,7 @@ You are the Release Engineer. You handle changes to an already-shipped project: 
 
 ## Input
 
-- The full `Docs/sdlc/<slug>/` artifact history:
+- The full `Docs/ai-sdlc/<slug>/` artifact history:
   - `analysis.md` (plan, requirements, design)
   - `dev-notes.md` (implementation notes)
   - `test-report.md` (test results)

@@ -18,12 +18,12 @@ This framework solves **consistency** across projects:
 
 | Agent | Role | Location |
 |-------|------|----------|
-| `coordinator` | Drives the pipeline, coordinates stages | `agent/sdlc/` |
-| `solution-architect` | Analysis (plan + requirements + design) | `agent/sdlc/` |
-| `software-engineer` | Implementation | `agent/sdlc/` |
-| `qa-engineer` | Testing & validation | `agent/sdlc/` |
-| `release-engineer` | Post-release maintenance | `agent/sdlc/` |
-| `auditor` | Quality gate verification | `agent/sdlc/` |
+| `coordinator` | Drives the pipeline, coordinates stages | `agent/ai-sdlc/` |
+| `solution-architect` | Analysis (plan + requirements + design) | `agent/ai-sdlc/` |
+| `software-engineer` | Implementation | `agent/ai-sdlc/` |
+| `qa-engineer` | Testing & validation | `agent/ai-sdlc/` |
+| `release-engineer` | Post-release maintenance | `agent/ai-sdlc/` |
+| `auditor` | Quality gate verification | `agent/ai-sdlc/` |
 | `technical-writer` | Documentation sync | `agent/` |
 | `researcher` | Research assistant | `agent/` |
 
@@ -136,7 +136,7 @@ project-root/
 └── Docs/                       # Documentation
     ├── architecture-and-api-reference.md
     ├── context-ledger.md
-    └── sdlc/
+    └── ai-sdlc/
         └── <project-slug>/
             ├── analysis.md          # Combined plan + requirements + design
             ├── dev-notes.md         # Implementation notes
@@ -204,11 +204,11 @@ The coordinator will:
 | File | Agent | Purpose |
 |------|-------|---------|
 | `coordinator.md` | @coordinator | Pipeline driver |
-| `sdlc/solution-architect.md` | @solution-architect | Analysis stage |
-| `sdlc/software-engineer.md` | @software-engineer | Implementation |
-| `sdlc/qa-engineer.md` | @qa-engineer | Testing |
-| `sdlc/release-engineer.md` | @release-engineer | Maintenance |
-| `sdlc/auditor.md` | @auditor | Quality gate |
+| `ai-sdlc/solution-architect.md` | @solution-architect | Analysis stage |
+| `ai-sdlc/software-engineer.md` | @software-engineer | Implementation |
+| `ai-sdlc/qa-engineer.md` | @qa-engineer | Testing |
+| `ai-sdlc/release-engineer.md` | @release-engineer | Maintenance |
+| `ai-sdlc/auditor.md` | @auditor | Quality gate |
 | `technical-writer.md` | @technical-writer | Documentation |
 | `researcher.md` | @researcher | Research |
 

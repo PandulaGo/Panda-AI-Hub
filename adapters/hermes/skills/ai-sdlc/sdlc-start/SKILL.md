@@ -99,7 +99,7 @@ Never proceed without valid stacks.
 
 ### 4. Check for Existing Project
 
-If `Docs/sdlc/<slug>/` already exists:
+If `Docs/ai-sdlc/<slug>/` already exists:
 - If `state.json` stage is `"not_started"`: resume from Analysis
 - If `state.json` stage is anything else: report current stage, ask before proceeding
 - Do NOT overwrite existing artifacts
@@ -120,7 +120,7 @@ Configurations/
 Docs/
   architecture-and-api-reference.md   (seed from template, unfilled)
   context-ledger.md                   (seed from template, unfilled)
-  sdlc/
+  ai-sdlc/
     <slug>/
       00-idea.md
       state.json
@@ -134,7 +134,7 @@ If the idea text is empty or looks like a template prompt:
 3. STOP — do not proceed to pipeline yet
 
 Once you have a filled-in version:
-1. Write it into `Docs/sdlc/<slug>/00-idea.md`
+1. Write it into `Docs/ai-sdlc/<slug>/00-idea.md`
 2. Update `state.json`: `{ "slug": "<slug>", "stage": "analysis", "history": [] }`
 
 ### 7. Start the Pipeline
@@ -142,7 +142,7 @@ Once you have a filled-in version:
 1. Load standards for requested stacks:
    - Always load `standards/universal/*`
    - Load stack-specific standards based on `--stack` flag
-2. Read `agent/sdlc/solution-architect.md` and `agent/coordinator.md`
+2. Read `agent/ai-sdlc/solution-architect.md` and `agent/coordinator.md`
 3. Run @solution-architect with idea + standards → produces `analysis.md`
 4. Run @auditor gate on analysis
 5. Pause for Tech Lead review
@@ -159,7 +159,7 @@ Once you have a filled-in version:
 ## Verification
 
 - Project scaffold created at expected paths
-- `Docs/sdlc/<slug>/00-idea.md` contains the filled-in idea
-- `Docs/sdlc/<slug>/state.json` exists with stage = "analysis"
+- `Docs/ai-sdlc/<slug>/00-idea.md` contains the filled-in idea
+- `Docs/ai-sdlc/<slug>/state.json` exists with stage = "analysis"
 - Standards for requested stacks are loaded
 - Pipeline has started (or paused for Tech Lead review)

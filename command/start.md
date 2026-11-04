@@ -57,7 +57,7 @@ Before doing anything, validate the requested stacks:
 
 ## Step 2 — Check for existing project (idempotency)
 
-If `Docs/sdlc/<slug>/` already exists:
+If `Docs/ai-sdlc/<slug>/` already exists:
 - If `state.json` stage is `"not_started"`: resume from Analysis
 - If `state.json` stage is anything else: report current stage, ask before proceeding
 - Do NOT overwrite existing artifacts
@@ -76,7 +76,7 @@ Configurations/
 Docs/
   architecture-and-api-reference.md   (seed from template, unfilled)
   context-ledger.md                   (seed from template, unfilled)
-  sdlc/
+  ai-sdlc/
     <slug>/
       00-idea.md
       state.json
@@ -90,7 +90,7 @@ If $ARGUMENTS is empty or doesn't look like a filled-in template:
 3. STOP — do not proceed to pipeline yet
 
 Once you have a filled-in version:
-1. Write it into `Docs/sdlc/<slug>/00-idea.md`
+1. Write it into `Docs/ai-sdlc/<slug>/00-idea.md`
 2. Update `state.json`: `{ "slug": "<slug>", "stage": "analysis", "history": [] }`
 
 ## Step 5 — Start the pipeline

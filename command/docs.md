@@ -18,7 +18,7 @@ Sync `Docs/architecture-and-api-reference.md` against the current source code:
 
 1. Inspect the ACTUAL codebase (directory tree, models, routes, controllers)
 2. Update the architecture doc to reflect what IS, not what was planned
-3. If it diverges from `Docs/sdlc/<slug>/analysis.md`, note the divergence explicitly
+3. If it diverges from `Docs/ai-sdlc/<slug>/analysis.md`, note the divergence explicitly
 4. Do not restructure the template — fill it out as designed
 
 ## Responsibility 2 — Session & Machine Continuity Ledger

@@ -21,7 +21,7 @@ UNLESS $ARGUMENTS explicitly names a different project slug to check.
 
 ## Step 2 — Read state
 
-Read `Docs/sdlc/<slug>/state.json` and report:
+Read `Docs/ai-sdlc/<slug>/state.json` and report:
 
 ```
 Project: habit-tracker

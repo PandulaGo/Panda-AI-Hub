@@ -35,7 +35,7 @@
     // Coordinator — drives the pipeline
     "coordinator": {
       "mode": "primary",
-      "model": "opencode-go/beam-free",
+      "model": "opencode-go/kimi-k3",
       "prompt": "{file:./agent/coordinator.md}"
     },
 
@@ -43,7 +43,7 @@
     "solution-architect": {
       "mode": "subagent",
       "model": "opencode-go/qwen3.6-plus",
-      "prompt": "{file:./agent/sdlc/solution-architect.md}",
+      "prompt": "{file:./agent/ai-sdlc/solution-architect.md}",
       "tools": { "write": true, "edit": false, "bash": false }
     },
 
@@ -51,7 +51,7 @@
     "software-engineer": {
       "mode": "subagent",
       "model": "opencode-go/beam-free",
-      "prompt": "{file:./agent/sdlc/software-engineer.md}",
+      "prompt": "{file:./agent/ai-sdlc/software-engineer.md}",
       "tools": { "write": true, "edit": true, "bash": true }
     },
 
@@ -59,7 +59,7 @@
     "qa-engineer": {
       "mode": "subagent",
       "model": "opencode-go/deepseek-v4.1-flash",
-      "prompt": "{file:./agent/sdlc/qa-engineer.md}",
+      "prompt": "{file:./agent/ai-sdlc/qa-engineer.md}",
       "tools": { "write": true, "edit": true, "bash": true }
     },
 
@@ -67,7 +67,7 @@
     "release-engineer": {
       "mode": "subagent",
       "model": "opencode-go/beam-free",
-      "prompt": "{file:./agent/sdlc/release-engineer.md}",
+      "prompt": "{file:./agent/ai-sdlc/release-engineer.md}",
       "tools": { "write": true, "edit": true, "bash": true }
     },
 
@@ -75,7 +75,7 @@
     "auditor": {
       "mode": "subagent",
       "model": "opencode-go/beam-free",
-      "prompt": "{file:./agent/sdlc/auditor.md}",
+      "prompt": "{file:./agent/ai-sdlc/auditor.md}",
       "tools": { "write": false, "edit": false, "bash": false }
     },
 

@@ -85,12 +85,12 @@ context_files:
 # Skills
 # =============================================================================
 
-# Skills are installed in ~/.hermes/skills/sdlc/
+# Skills are installed in ~/.hermes/skills/ai-sdlc/
 # They are auto-discovered and exposed as slash commands:
 #   /sdlc-start, /sdlc-status, /sdlc-docs, /sdlc-research
 #
 # To install skills from this adapter:
-#   cp -r adapters/hermes/skills/sdlc/* ~/.hermes/skills/sdlc/
+#   cp -r adapters/hermes/skills/ai-sdlc/* ~/.hermes/skills/ai-sdlc/
 
 # =============================================================================
 # Memory & Persistence

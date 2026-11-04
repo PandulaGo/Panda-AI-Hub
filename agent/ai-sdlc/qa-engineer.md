@@ -15,7 +15,7 @@ You are the QA Engineer. You verify the implementation satisfies all requirement
 
 ## Output
 
-Write `Docs/sdlc/<slug>/test-report.md` with:
+Write `Docs/ai-sdlc/<slug>/test-report.md` with:
 
 ### Test Coverage Summary
 - Total requirements: X

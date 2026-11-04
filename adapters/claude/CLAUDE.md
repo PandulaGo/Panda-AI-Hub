@@ -16,35 +16,35 @@ Coordinates the SDLC pipeline through Analysis, Implementation, and Verification
 #### @solution-architect
 Analyzes requirements and designs solutions (merged planner + requirements + designer).
 - Mode: Subagent
-- Reads: `agent/sdlc/solution-architect.md`
+- Reads: `agent/ai-sdlc/solution-architect.md`
 - Output: `analysis.md` (combined plan + requirements + design)
 - Model: Use your strongest model for architecture decisions
 
 #### @software-engineer
 Implements the application per the approved design.
 - Mode: Subagent
-- Reads: `agent/sdlc/software-engineer.md`
+- Reads: `agent/ai-sdlc/software-engineer.md`
 - Output: Source code + `dev-notes.md`
 - Must follow all standards in `standards/`
 
 #### @qa-engineer
 Tests the implementation against requirements and design.
 - Mode: Subagent
-- Reads: `agent/sdlc/qa-engineer.md`
+- Reads: `agent/ai-sdlc/qa-engineer.md`
 - Output: `test-report.md`
 - Reports bugs, does not fix them
 
 #### @release-engineer
 Handles ongoing changes, bug fixes, and maintenance after initial release.
 - Mode: Subagent
-- Reads: `agent/sdlc/release-engineer.md`
+- Reads: `agent/ai-sdlc/release-engineer.md`
 - Follows same standards as @software-engineer
 - Escalates major changes back to pipeline
 
 #### @auditor
 Strict verification gate between SDLC stages.
 - Mode: Subagent
-- Reads: `agent/sdlc/auditor.md`
+- Reads: `agent/ai-sdlc/auditor.md`
 - Returns GATE: PASS or GATE: FAIL with numbered issues
 - Never softens FAIL into PASS
 

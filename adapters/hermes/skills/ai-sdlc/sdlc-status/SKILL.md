@@ -30,7 +30,7 @@ Don't use for:
 ## Prerequisites
 
 - An SDLC project must exist (created via `/sdlc-start`)
-- `Docs/sdlc/<slug>/state.json` must be present
+- `Docs/ai-sdlc/<slug>/state.json` must be present
 
 ## Quick Reference
 
@@ -52,7 +52,7 @@ UNLESS `$ARGUMENTS` explicitly names a different project slug to check.
 
 ### 2. Read State
 
-Read `Docs/sdlc/<slug>/state.json` and report:
+Read `Docs/ai-sdlc/<slug>/state.json` and report:
 
 ```
 Project: habit-tracker
@@ -76,11 +76,11 @@ Last Updated: 2026-01-15 11:45
 
 1. Check current stage
 2. Run next stage's agent:
-   - Stage 1 (Analysis): Run `agent/sdlc/solution-architect.md`
-   - Stage 2 (Implementation): Run `agent/sdlc/software-engineer.md`
-   - Stage 3 (Verification): Run `agent/sdlc/qa-engineer.md`
+   - Stage 1 (Analysis): Run `agent/ai-sdlc/solution-architect.md`
+   - Stage 2 (Implementation): Run `agent/ai-sdlc/software-engineer.md`
+   - Stage 3 (Verification): Run `agent/ai-sdlc/qa-engineer.md`
 3. Run gate:
-   - Stage 1: Agent-based gate (`agent/sdlc/auditor.md`)
+   - Stage 1: Agent-based gate (`agent/ai-sdlc/auditor.md`)
    - Stage 2: Automated gate (lint/typecheck/build)
    - Stage 3: Automated gate (tests + coverage)
 4. Update `state.json` with gate result

@@ -11,7 +11,7 @@ See: `templates/architecture-and-other-details.md`
 
 - Inspect the ACTUAL codebase as it exists right now (directory tree, env config, ORM/model definitions, routes, controllers) — not the plan.
 - Write the filled-out result to `./Docs/architecture-and-api-reference.md`.
-- This documents what IS, not what was planned. If it diverges from `Docs/sdlc/<slug>/analysis.md`, note the divergence explicitly in a short "Deviations from Design" note at the top rather than silently overwriting the discrepancy.
+- This documents what IS, not what was planned. If it diverges from `Docs/ai-sdlc/<slug>/analysis.md`, note the divergence explicitly in a short "Deviations from Design" note at the top rather than silently overwriting the discrepancy.
 - Triggered by the coordinator after Implementation and Verification stages pass, and after any Maintenance change — or manually via `/docs`.
 
 ## Responsibility 2 — Session & machine continuity ledger

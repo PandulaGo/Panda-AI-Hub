@@ -6,7 +6,7 @@ This file configures Hermes Agent to use the AI Agents Skills SDLC framework. Co
 
 ## Agent Types
 
-### SDLC Pipeline Agents (in `agent/sdlc/`)
+### SDLC Pipeline Agents (in `agent/ai-sdlc/`)
 
 - **@coordinator** — Drives the 3-stage pipeline (Analysis → Implementation → Verification)
 - **@solution-architect** — Produces combined analysis (plan + requirements + design)
@@ -65,7 +65,7 @@ Maintenance: @release-engineer (ongoing)
 | `/sdlc-docs [arch\|session]` | @technical-writer | Sync architecture + session ledger |
 | `/sdlc-research <topic>` | @researcher | Research topics, view/promote standards |
 
-Skills are installed in `~/.hermes/skills/sdlc/` and exposed as slash commands.
+Skills are installed in `~/.hermes/skills/ai-sdlc/` and exposed as slash commands.
 
 ## Hybrid Gates
 
@@ -88,6 +88,6 @@ See `adapters/hermes/config.yaml` for example configuration.
 1. Copy `HERMES.md` to your project root
 2. Copy `config.yaml` to `~/.hermes/config.yaml` (adjust models as needed)
 3. Copy `.env.example` to `~/.hermes/.env` and add your OpenRouter API key
-4. Copy skills from `adapters/hermes/skills/sdlc/` to `~/.hermes/skills/sdlc/`
+4. Copy skills from `adapters/hermes/skills/ai-sdlc/` to `~/.hermes/skills/ai-sdlc/`
 5. Run: `hermes chat`
 6. Start a project: `/sdlc-start --stack dotnet,angular Build a habit tracker`

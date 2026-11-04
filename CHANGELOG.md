@@ -24,7 +24,7 @@ All notable changes to the AI Agents Skills SDLC Framework.
 | maintainer | release-engineer | Clearer post-release role |
 | gatekeeper | auditor | More professional verification role |
 | doc-agent | technical-writer | Professional title |
-| learn | researcher | Noun-based name, moved outside sdlc/ |
+| learn | researcher | Noun-based name, moved outside ai-sdlc/ |
 
 #### Hybrid Gates
 - **Stage 1 (Analysis):** Agent-based gate (@auditor) — checks document quality
@@ -52,8 +52,8 @@ All notable changes to the AI Agents Skills SDLC Framework.
   - `adapters/claude/CLAUDE.md`
 
 #### Structural Changes
-- `agent/SDLC Agent/` renamed to `agent/sdlc/`
-- Support agents (`technical-writer`, `researcher`) moved outside `sdlc/`
+- `agent/SDLC Agent/` renamed to `agent/ai-sdlc/`
+- Support agents (`technical-writer`, `researcher`) moved outside `ai-sdlc/`
 - Root `opencode.jsonc` removed — use adapters instead
 - All agents now use professional role-based names
 
@@ -79,11 +79,11 @@ All notable changes to the AI Agents Skills SDLC Framework.
 - `standards/react/naming.md`
 - `standards/react/react-conventions.md`
 - `agent/coordinator.md`
-- `agent/sdlc/solution-architect.md`
-- `agent/sdlc/software-engineer.md`
-- `agent/sdlc/qa-engineer.md`
-- `agent/sdlc/release-engineer.md`
-- `agent/sdlc/auditor.md`
+- `agent/ai-sdlc/solution-architect.md`
+- `agent/ai-sdlc/software-engineer.md`
+- `agent/ai-sdlc/qa-engineer.md`
+- `agent/ai-sdlc/release-engineer.md`
+- `agent/ai-sdlc/auditor.md`
 - `agent/technical-writer.md`
 - `agent/researcher.md`
 - `command/start.md`
@@ -95,7 +95,7 @@ All notable changes to the AI Agents Skills SDLC Framework.
 - `adapters/claude/CLAUDE.md`
 
 ### Removed Files
-- `agent/SDLC Agent/` directory (replaced by `agent/sdlc/`)
+- `agent/SDLC Agent/` directory (replaced by `agent/ai-sdlc/`)
 - `agent/doc-agent.md` (moved to `agent/technical-writer.md`)
 - `agent/learn.md` (moved to `agent/researcher.md`)
 - `command/sdlc-init.md`, `sdlc-brief.md`, `sdlc-start.md`, `sdlc-next.md`, `sdlc-status.md`

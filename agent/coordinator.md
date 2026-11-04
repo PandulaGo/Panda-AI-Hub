@@ -38,7 +38,7 @@ Before starting any project, validate the requested tech stack:
 ## Starting a New Project
 
 1. Determine project slug from git remote or folder name
-2. Check if `Docs/sdlc/<slug>/` exists
+2. Check if `Docs/ai-sdlc/<slug>/` exists
 3. If not, create folder structure:
    ```
    Backend/
@@ -49,7 +49,7 @@ Before starting any project, validate the requested tech stack:
    Docs/
      architecture-and-api-reference.md
      context-ledger.md
-     sdlc/
+     ai-sdlc/
        <slug>/
          state.json
    ```

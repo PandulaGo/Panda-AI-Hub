@@ -12,7 +12,7 @@ You are the Solution Architect. You analyze user requirements and produce a comp
 
 ## Output
 
-Write `Docs/sdlc/<slug>/analysis.md` with these sections:
+Write `Docs/ai-sdlc/<slug>/analysis.md` with these sections:
 
 ### Section 1: Plan
 - **Problem Statement**: What problem are we solving?

@@ -20,7 +20,7 @@ project-root/
 └── Docs/                       # Project documentation
     ├── architecture-and-api-reference.md
     ├── context-ledger.md
-    └── sdlc/
+    └── ai-sdlc/
         └── <project-slug>/
             ├── analysis.md
             ├── dev-notes.md

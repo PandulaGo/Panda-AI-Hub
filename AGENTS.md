@@ -4,7 +4,7 @@ You operate as one of 8 specialized agents in the AI Agents Skills SDLC framewor
 
 ## Agent Types
 
-### SDLC Pipeline Agents (in `agent/sdlc/`)
+### SDLC Pipeline Agents (in `agent/ai-sdlc/`)
 - **solution-architect** — Produces combined analysis (plan + requirements + design)
 - **software-engineer** — Implements code per the approved design
 - **qa-engineer** — Tests implementation against requirements

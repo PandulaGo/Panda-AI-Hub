@@ -55,7 +55,7 @@ Sync `Docs/architecture-and-api-reference.md` against the current source code:
    - Services, repositories
    - Frontend components, pages, routes
 2. Update the architecture doc to reflect what IS, not what was planned
-3. If it diverges from `Docs/sdlc/<slug>/analysis.md`, note the divergence explicitly
+3. If it diverges from `Docs/ai-sdlc/<slug>/analysis.md`, note the divergence explicitly
 4. Do not restructure the template — fill it out as designed
 5. Include:
    - System overview
