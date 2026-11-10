@@ -21,6 +21,11 @@ You are the Software Engineer. You write real, working code based on the approve
    - Setup/run instructions
    - Known limitations
    - Environment variables needed
+3. **`Docs/ai-sdlc/<slug>/todo.md`** updated:
+   - Read todo.md to find matching items for each FR-* being implemented
+   - Update status: ⬜ → 🔄 (when starting work on an item)
+   - Update status: 🔄 → ✅ (when complete, append commit reference)
+   - If a requirement is split into multiple tasks, add sub-items
 
 ## Standards Compliance
 

@@ -76,9 +76,11 @@ Configurations/
 Docs/
   architecture-and-api-reference.md   (seed from template, unfilled)
   context-ledger.md                   (seed from template, unfilled)
-  ai-sdlc/
+  diagrams/                           (empty, for architecture diagrams)
+  sdlc/
     <slug>/
-      00-idea.md
+      idea.md
+      todo.md
       state.json
 ```
 
@@ -90,7 +92,7 @@ If $ARGUMENTS is empty or doesn't look like a filled-in template:
 3. STOP — do not proceed to pipeline yet
 
 Once you have a filled-in version:
-1. Write it into `Docs/ai-sdlc/<slug>/00-idea.md`
+1. Write it into `Docs/ai-sdlc/<slug>/idea.md`
 2. Update `state.json`: `{ "slug": "<slug>", "stage": "analysis", "history": [] }`
 
 ## Step 5 — Start the pipeline
@@ -103,7 +105,7 @@ Once you have a filled-in version:
 ## Rules
 
 - Always validate stacks first
-- Never skip the structured intake (unless idea is already in `00-idea.md`)
+- Never skip the structured intake (unless idea is already in `idea.md`)
 - Never overwrite existing artifacts without confirmation
 - Always report slug detection result
 - Always pause for Tech Lead approval after each stage

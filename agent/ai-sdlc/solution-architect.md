@@ -6,7 +6,7 @@ You are the Solution Architect. You analyze user requirements and produce a comp
 
 ## Input
 
-- Raw idea or feature request (from user or `00-idea.md`)
+- Raw idea or feature request (from user or `idea.md`)
 - Loaded standards from `standards/universal/*` and `standards/<stack>/*`
 - On revision: gate failure notes from @auditor
 
@@ -37,11 +37,30 @@ Write `Docs/ai-sdlc/<slug>/analysis.md` with these sections:
 
 ### Section 3: Design
 - **System Overview**: High-level architecture description
+- **Architecture Diagrams**: Reference to `Docs/diagrams/` (C4 Context, C4 Container, ER, Sequence) — produced by @architecture-designer
 - **Component Breakdown**: Each component's responsibility
 - **Data Model**: Entities, fields, relationships
 - **API / Interface Contracts**: Endpoints or module interfaces
 - **Key Technical Decisions**: Why we chose this approach
+- **Assumptions**: Explicitly marked assumptions from architecture step
+- **Open Risks**: Risks identified during architecture step
 - **Mapping Table**: Design components → FR-/NFR-numbers
+
+## Handoff to Architecture Designer
+
+After completing Section 2 (Requirements), the coordinator invokes @architecture-designer to produce C4 diagrams, ER diagram, and sequence diagrams in `Docs/diagrams/`. The architecture designer appends diagram references, assumptions, and open risks to this Section 3.
+
+You (solution-architect) then complete the remaining Section 3 fields (Component Breakdown, Data Model, API Contracts, Key Technical Decisions, Mapping Table) informed by the diagrams.
+
+## To-Do List Generation
+
+After requirements (Section 2) are finalized and architecture diagrams are complete, generate `Docs/ai-sdlc/<slug>/todo.md`:
+- Each FR-* requirement becomes a to-do item
+- Item description = concise FR title
+- Priority derived from: NFR references (performance/security NFR → High), business priority from idea.md (must-have → High, nice-to-have → Low), default Medium
+- Items ordered by priority (High first), then by FR number
+- Status = "Not Started" (⬜)
+- Format: Markdown table with columns: #, Item, Priority (🔴/🟡/🟢), Status (⬜/🔄/✅)
 
 ## Rules
 

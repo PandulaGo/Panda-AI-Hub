@@ -20,7 +20,13 @@ Analyzes requirements and designs solutions (merged planner + requirements + des
 - Output: `analysis.md` (combined plan + requirements + design)
 - Model: Use your strongest model for architecture decisions
 
-#### @software-engineer
+#### @architecture-designer
+Produces C4, ER, and sequence diagrams from finalized requirements.
+- Mode: Subagent
+- Reads: `agent/ai-sdlc/architecture-designer.md`
+- Output: `Docs/diagrams/` (c4-context, c4-container, er-diagram, sequence-*.mmd/.png)
+- Appends diagram references + assumptions + open risks to `analysis.md` Section 3
+- Tools: write, bash (for mmdc rendering)
 Implements the application per the approved design.
 - Mode: Subagent
 - Reads: `agent/ai-sdlc/software-engineer.md`

@@ -120,9 +120,11 @@ Configurations/
 Docs/
   architecture-and-api-reference.md   (seed from template, unfilled)
   context-ledger.md                   (seed from template, unfilled)
+  diagrams/                           (empty, for architecture diagrams)
   ai-sdlc/
     <slug>/
-      00-idea.md
+      idea.md
+      todo.md
       state.json
 ```
 
@@ -134,7 +136,7 @@ If the idea text is empty or looks like a template prompt:
 3. STOP — do not proceed to pipeline yet
 
 Once you have a filled-in version:
-1. Write it into `Docs/ai-sdlc/<slug>/00-idea.md`
+1. Write it into `Docs/ai-sdlc/<slug>/idea.md`
 2. Update `state.json`: `{ "slug": "<slug>", "stage": "analysis", "history": [] }`
 
 ### 7. Start the Pipeline
@@ -143,8 +145,10 @@ Once you have a filled-in version:
    - Always load `standards/universal/*`
    - Load stack-specific standards based on `--stack` flag
 2. Read `agent/ai-sdlc/solution-architect.md` and `agent/coordinator.md`
-3. Run @solution-architect with idea + standards → produces `analysis.md`
-4. Run @auditor gate on analysis
+3. Run @solution-architect with idea + standards → produces `analysis.md` (requirements)
+4. Run @architecture-designer → produces C4, ER, sequence diagrams in `Docs/diagrams/`
+5. Run @solution-architect again → completes design section, generates `todo.md`
+6. Run @auditor gate on analysis
 5. Pause for Tech Lead review
 6. Follow the pipeline flow in `agent/coordinator.md`
 7. Pause for Tech Lead approval after each stage
@@ -159,7 +163,7 @@ Once you have a filled-in version:
 ## Verification
 
 - Project scaffold created at expected paths
-- `Docs/ai-sdlc/<slug>/00-idea.md` contains the filled-in idea
+- `Docs/ai-sdlc/<slug>/idea.md` contains the filled-in idea
 - `Docs/ai-sdlc/<slug>/state.json` exists with stage = "analysis"
 - Standards for requested stacks are loaded
 - Pipeline has started (or paused for Tech Lead review)

@@ -30,7 +30,7 @@ Before starting any project, validate the requested tech stack:
 
 | # | Stage | Agent | Output | Gate |
 |---|-------|-------|--------|------|
-| 1 | Analysis | @solution-architect | analysis.md | @auditor |
+| 1 | Analysis | @solution-architect → @architecture-designer → @solution-architect | analysis.md + diagrams + todo.md | @auditor |
 | 2 | Implementation | @software-engineer | code + dev-notes.md | Automated (lint/typecheck/build) |
 | 3 | Verification | @qa-engineer | test-report.md | Automated (test coverage) |
 | 4 | Maintenance | @release-engineer | ongoing changes | (no gate) |
@@ -46,12 +46,15 @@ Before starting any project, validate the requested tech stack:
    Tests/
    Scripts/
    Configurations/
-   Docs/
-     architecture-and-api-reference.md
-     context-ledger.md
-     ai-sdlc/
-       <slug>/
-         state.json
+    Docs/
+      architecture-and-api-reference.md
+      context-ledger.md
+      diagrams/
+      ai-sdlc/
+        <slug>/
+          state.json
+          idea.md
+          todo.md
    ```
 4. Initialize `state.json`:
    ```json
@@ -65,16 +68,22 @@ Before starting any project, validate the requested tech stack:
    - `standards/universal/*` (always)
    - `standards/<stack>/*` (for each requested stack)
 2. Call @solution-architect with idea + standards
-3. Wait for `analysis.md` output
-4. Call @auditor to verify:
+   - Produces requirements (Section 2 of analysis.md)
+3. Call @architecture-designer with requirements:
+   - Produces C4 Context, C4 Container, ER, and sequence diagrams in `Docs/diagrams/`
+   - Appends diagram references, assumptions, and open risks to analysis.md Section 3
+4. Call @solution-architect again to complete design (Section 3, informed by diagrams)
+   - Generates `Docs/ai-sdlc/<slug>/todo.md` from finalized FR-* requirements
+5. Wait for `analysis.md` + diagrams + `todo.md` output
+6. Call @auditor to verify:
    - Structural completeness
    - Internal consistency
    - No ambiguities
-5. If `GATE: FAIL`:
+7. If `GATE: FAIL`:
    - Stop and show issues to Tech Lead
    - Ask: fix manually or retry?
    - Do NOT auto-retry (saves tokens)
-6. If `GATE: PASS`:
+8. If `GATE: PASS`:
    - Update state.json
    - **PAUSE for Tech Lead review**
    - Wait for approval before proceeding

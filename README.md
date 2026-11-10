@@ -14,12 +14,13 @@ This framework solves **consistency** across projects:
 
 ## Architecture Overview
 
-### 8 Agents (down from 10)
+### 9 Agents (8 + architecture-designer)
 
 | Agent | Role | Location |
 |-------|------|----------|
-| `coordinator` | Drives the pipeline, coordinates stages | `agent/ai-sdlc/` |
+| `coordinator` | Drives the pipeline, coordinates stages | `agent/` |
 | `solution-architect` | Analysis (plan + requirements + design) | `agent/ai-sdlc/` |
+| `architecture-designer` | Architecture diagrams (C4, ER, sequence) | `agent/ai-sdlc/` |
 | `software-engineer` | Implementation | `agent/ai-sdlc/` |
 | `qa-engineer` | Testing & validation | `agent/ai-sdlc/` |
 | `release-engineer` | Post-release maintenance | `agent/ai-sdlc/` |
@@ -34,7 +35,7 @@ This framework solves **consistency** across projects:
          ↓
 @coordinator validates stacks, creates scaffold
          ↓
-Stage 1: @solution-architect → @auditor gate → Tech Lead review
+Stage 1: @solution-architect → @architecture-designer → @auditor gate → Tech Lead review
          ↓
 Stage 2: @software-engineer → Automated gate (lint/typecheck/build) → Tech Lead review
          ↓
@@ -136,9 +137,16 @@ project-root/
 └── Docs/                       # Documentation
     ├── architecture-and-api-reference.md
     ├── context-ledger.md
+    ├── diagrams/                # Architecture diagrams (C4, ER, sequence)
+    │   ├── c4-context.mmd / .png
+    │   ├── c4-container.mmd / .png
+    │   ├── er-diagram.mmd / .png
+    │   └── sequence-<flow>.mmd / .png
     └── ai-sdlc/
         └── <project-slug>/
             ├── analysis.md          # Combined plan + requirements + design
+            ├── idea.md              # Project intake
+            ├── todo.md              # To-do list (from requirements)
             ├── dev-notes.md         # Implementation notes
             ├── test-report.md       # Test results
             └── state.json           # Pipeline state
@@ -205,6 +213,7 @@ The coordinator will:
 |------|-------|---------|
 | `coordinator.md` | @coordinator | Pipeline driver |
 | `ai-sdlc/solution-architect.md` | @solution-architect | Analysis stage |
+| `ai-sdlc/architecture-designer.md` | @architecture-designer | Architecture diagrams |
 | `ai-sdlc/software-engineer.md` | @software-engineer | Implementation |
 | `ai-sdlc/qa-engineer.md` | @qa-engineer | Testing |
 | `ai-sdlc/release-engineer.md` | @release-engineer | Maintenance |

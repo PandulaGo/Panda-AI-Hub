@@ -10,6 +10,7 @@ This file configures Hermes Agent to use the AI Agents Skills SDLC framework. Co
 
 - **@coordinator** — Drives the 3-stage pipeline (Analysis → Implementation → Verification)
 - **@solution-architect** — Produces combined analysis (plan + requirements + design)
+- **@architecture-designer** — Produces C4, ER, and sequence diagrams from requirements
 - **@software-engineer** — Implements code per the approved design
 - **@qa-engineer** — Tests implementation against requirements
 - **@release-engineer** — Handles post-release maintenance and changes
@@ -45,7 +46,7 @@ When starting any SDLC pipeline:
          ↓
 @coordinator validates stacks, creates scaffold
          ↓
-Stage 1: @solution-architect → @auditor → Tech Lead review
+Stage 1: @solution-architect → @architecture-designer → @auditor → Tech Lead review
          ↓
 Stage 2: @software-engineer → Automated gate → Tech Lead review
          ↓

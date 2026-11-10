@@ -47,6 +47,14 @@
       "tools": { "write": true, "edit": false, "bash": false }
     },
 
+    // Architecture Designer — Architecture diagrams (C4, ER, sequence)
+    "architecture-designer": {
+      "mode": "subagent",
+      "model": "opencode-go/big-pickle",
+      "prompt": "{file:./agent/ai-sdlc/architecture-designer.md}",
+      "tools": { "write": true, "edit": false, "bash": true }
+    },
+
     // Software Engineer — Implementation stage
     "software-engineer": {
       "mode": "subagent",

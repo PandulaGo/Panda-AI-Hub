@@ -36,6 +36,12 @@ Artifacts:
   🔄 dev-notes.md (in progress)
   ⬜ test-report.md (not started)
 
+To-Do Progress: 3/12 done
+  🔴 High: 1/4 done
+  🟡 Medium: 2/6 done
+  🟢 Low: 0/2 done
+  Next up: #4 — Write unit tests for auth service (🟡 Medium)
+
 Last Updated: 2026-01-15 11:45
 ```
 

@@ -20,9 +20,16 @@ project-root/
 └── Docs/                       # Project documentation
     ├── architecture-and-api-reference.md
     ├── context-ledger.md
+    ├── diagrams/                # Architecture diagrams (C4, ER, sequence)
+    │   ├── c4-context.mmd / .png
+    │   ├── c4-container.mmd / .png
+    │   ├── er-diagram.mmd / .png
+    │   └── sequence-<flow>.mmd / .png
     └── ai-sdlc/
         └── <project-slug>/
+            ├── idea.md
             ├── analysis.md
+            ├── todo.md
             ├── dev-notes.md
             ├── test-report.md
             └── state.json
