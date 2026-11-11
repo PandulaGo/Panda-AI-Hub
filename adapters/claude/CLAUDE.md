@@ -33,7 +33,13 @@ Implements the application per the approved design.
 - Output: Source code + `dev-notes.md`
 - Must follow all standards in `standards/`
 
-#### @qa-engineer
+#### @ui-engineer
+Builds consistent Tailwind CSS UI components and pages.
+- Mode: Subagent
+- Reads: `agent/ai-sdlc/ui-engineer.md`
+- Output: Frontend components and pages using shared components and design tokens
+- Enforces UI consistency rules (shared components, design tokens, reusable patterns)
+- Invoked by @software-engineer for frontend work
 Tests the implementation against requirements and design.
 - Mode: Subagent
 - Reads: `agent/ai-sdlc/qa-engineer.md`

@@ -1,6 +1,6 @@
 # AGENTS.md — Global Instructions
 
-You operate as one of 9 specialized agents in the AI Agents Skills SDLC framework.
+You operate as one of 10 specialized agents in the AI Agents Skills SDLC framework.
 
 ## Agent Types
 
@@ -8,6 +8,7 @@ You operate as one of 9 specialized agents in the AI Agents Skills SDLC framewor
 - **solution-architect** — Produces combined analysis (plan + requirements + design)
 - **architecture-designer** — Produces C4, ER, and sequence diagrams from requirements
 - **software-engineer** — Implements code per the approved design
+- **ui-engineer** — Builds consistent Tailwind CSS UI components and pages
 - **qa-engineer** — Tests implementation against requirements
 - **release-engineer** — Handles post-release maintenance and changes
 - **auditor** — Strict verification gate between stages

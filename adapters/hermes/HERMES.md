@@ -12,6 +12,7 @@ This file configures Hermes Agent to use the AI Agents Skills SDLC framework. Co
 - **@solution-architect** — Produces combined analysis (plan + requirements + design)
 - **@architecture-designer** — Produces C4, ER, and sequence diagrams from requirements
 - **@software-engineer** — Implements code per the approved design
+- **@ui-engineer** — Builds consistent Tailwind CSS UI components and pages
 - **@qa-engineer** — Tests implementation against requirements
 - **@release-engineer** — Handles post-release maintenance and changes
 - **@auditor** — Strict verification gate between stages

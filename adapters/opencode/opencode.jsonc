@@ -58,8 +58,16 @@
     // Software Engineer — Implementation stage
     "software-engineer": {
       "mode": "subagent",
-      "model": "opencode-go/beam-free",
+      "model": "opencode-go/big-pickle",
       "prompt": "{file:./agent/ai-sdlc/software-engineer.md}",
+      "tools": { "write": true, "edit": true, "bash": true }
+    },
+
+    // UI Engineer — Consistent Tailwind CSS UI components and pages
+    "ui-engineer": {
+      "mode": "subagent",
+      "model": "opencode-go/big-pickle",
+      "prompt": "{file:./agent/ai-sdlc/ui-engineer.md}",
       "tools": { "write": true, "edit": true, "bash": true }
     },
 

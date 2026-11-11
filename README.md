@@ -14,14 +14,15 @@ This framework solves **consistency** across projects:
 
 ## Architecture Overview
 
-### 9 Agents (8 + architecture-designer)
+### 10 Agents (9 + ui-engineer)
 
 | Agent | Role | Location |
 |-------|------|----------|
 | `coordinator` | Drives the pipeline, coordinates stages | `agent/` |
 | `solution-architect` | Analysis (plan + requirements + design) | `agent/ai-sdlc/` |
 | `architecture-designer` | Architecture diagrams (C4, ER, sequence) | `agent/ai-sdlc/` |
-| `software-engineer` | Implementation | `agent/ai-sdlc/` |
+| `software-engineer` | Implementation (backend + logic) | `agent/ai-sdlc/` |
+| `ui-engineer` | Consistent Tailwind CSS UI components and pages | `agent/ai-sdlc/` |
 | `qa-engineer` | Testing & validation | `agent/ai-sdlc/` |
 | `release-engineer` | Post-release maintenance | `agent/ai-sdlc/` |
 | `auditor` | Quality gate verification | `agent/ai-sdlc/` |
@@ -215,6 +216,7 @@ The coordinator will:
 | `ai-sdlc/solution-architect.md` | @solution-architect | Analysis stage |
 | `ai-sdlc/architecture-designer.md` | @architecture-designer | Architecture diagrams |
 | `ai-sdlc/software-engineer.md` | @software-engineer | Implementation |
+| `ai-sdlc/ui-engineer.md` | @ui-engineer | Consistent Tailwind UI |
 | `ai-sdlc/qa-engineer.md` | @qa-engineer | Testing |
 | `ai-sdlc/release-engineer.md` | @release-engineer | Maintenance |
 | `ai-sdlc/auditor.md` | @auditor | Quality gate |

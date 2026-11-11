@@ -31,7 +31,7 @@ Before starting any project, validate the requested tech stack:
 | # | Stage | Agent | Output | Gate |
 |---|-------|-------|--------|------|
 | 1 | Analysis | @solution-architect → @architecture-designer → @solution-architect | analysis.md + diagrams + todo.md | @auditor |
-| 2 | Implementation | @software-engineer | code + dev-notes.md | Automated (lint/typecheck/build) |
+| 2 | Implementation | @software-engineer (+ @ui-engineer for frontend) | code + dev-notes.md | Automated (lint/typecheck/build) |
 | 3 | Verification | @qa-engineer | test-report.md | Automated (test coverage) |
 | 4 | Maintenance | @release-engineer | ongoing changes | (no gate) |
 
