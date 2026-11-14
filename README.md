@@ -7,7 +7,7 @@ A simplified, tool-agnostic multi-agent SDLC framework that runs software ideas 
 ## Why This Framework Exists
 
 This framework solves **consistency** across projects:
-- Naming, architecture, code style, testing, and git conventions are defined once in `standards/` and enforced automatically
+- Naming, architecture, code style, testing, and git conventions are defined once in `AI/standards/` and enforced automatically
 - Every project produces the same documentation structure
 - Every idea moves through the same disciplined pipeline process
 - Tech stack standards are validated before starting — no more ad hoc setups
@@ -18,16 +18,16 @@ This framework solves **consistency** across projects:
 
 | Agent | Role | Location |
 |-------|------|----------|
-| `coordinator` | Drives the pipeline, coordinates stages | `agent/` |
-| `solution-architect` | Analysis (plan + requirements + design) | `agent/ai-sdlc/` |
-| `architecture-designer` | Architecture diagrams (C4, ER, sequence) | `agent/ai-sdlc/` |
-| `software-engineer` | Implementation (backend + logic) | `agent/ai-sdlc/` |
-| `ui-engineer` | Consistent Tailwind CSS UI components and pages | `agent/ai-sdlc/` |
-| `qa-engineer` | Testing & validation | `agent/ai-sdlc/` |
-| `release-engineer` | Post-release maintenance | `agent/ai-sdlc/` |
-| `auditor` | Quality gate verification | `agent/ai-sdlc/` |
-| `technical-writer` | Documentation sync | `agent/` |
-| `researcher` | Research assistant | `agent/` |
+| `coordinator` | Drives the pipeline, coordinates stages | `AI/agent/` |
+| `solution-architect` | Analysis (plan + requirements + design) | `AI/agent/ai-sdlc/` |
+| `architecture-designer` | Architecture diagrams (C4, ER, sequence) | `AI/agent/ai-sdlc/` |
+| `software-engineer` | Implementation (backend + logic) | `AI/agent/ai-sdlc/` |
+| `ui-engineer` | Consistent Tailwind CSS UI components and pages | `AI/agent/ai-sdlc/` |
+| `qa-engineer` | Testing & validation | `AI/agent/ai-sdlc/` |
+| `release-engineer` | Post-release maintenance | `AI/agent/ai-sdlc/` |
+| `auditor` | Quality gate verification | `AI/agent/ai-sdlc/` |
+| `technical-writer` | Documentation sync | `AI/agent/` |
+| `researcher` | Research assistant | `AI/agent/` |
 
 ### 3-Stage Pipeline (down from 6)
 
@@ -69,7 +69,7 @@ Maintenance: @release-engineer (ongoing)
 ### Layered Standards (universal + stack-specific)
 
 ```
-standards/
+AI/standards/
 ├── universal/              # Always loaded (5 files)
 │   ├── project-structure.md   # Backend/, Frontend/, Tests/, etc.
 │   ├── code-style.md          # Small functions, early returns, etc.
@@ -118,7 +118,7 @@ The framework validates tech stacks before starting:
 
 /start --stack vue,svelte Build a blog
 → ❌ ERROR: No standards defined for: vue, svelte
-→ To add support: Create standards/vue/ with architecture.md, naming.md, etc.
+→ To add support: Create AI/standards/vue/ with architecture.md, naming.md, etc.
 ```
 
 This forces a **standards-first approach** — new tech stacks must be defined before use.
@@ -127,18 +127,28 @@ This forces a **standards-first approach** — new tech stacks must be defined b
 
 ```
 project-root/
-├── Backend/                    # Backend application code
-├── Frontend/                   # Frontend application code
-├── Tests/                      # Unit, Integration, E2E
-├── Scripts/                    # Build, deploy, utility scripts
-├── Configurations/             # Environment configs
+├── AGENTS.md                  # Global instructions (auto-discovered)
+├── opencode.jsonc             # OpenCode config (copy from AI/adapters/)
+├── CLAUDE.md                  # Claude config (copy from AI/adapters/)
+├── HERMES.md                  # Hermes config (copy from AI/adapters/)
+├── AI/                        # Framework internals
+│   ├── agent/                 # Agent definitions
+│   ├── command/               # Slash commands
+│   ├── standards/             # Coding standards
+│   ├── templates/             # Document templates
+│   └── adapters/              # Tool-specific configs
+├── Backend/                   # Backend application code
+├── Frontend/                  # Frontend application code
+├── Tests/                     # Unit, Integration, E2E
+├── Scripts/                   # Build, deploy, utility scripts
+├── Configurations/            # Environment configs
 │   ├── .env
 │   ├── appsettings.backend.json
 │   └── appsettings.frontend.json
-└── Docs/                       # Documentation
+└── Docs/                      # Documentation
     ├── architecture-and-api-reference.md
     ├── context-ledger.md
-    ├── diagrams/                # Architecture diagrams (C4, ER, sequence)
+    ├── diagrams/              # Architecture diagrams (C4, ER, sequence)
     │   ├── c4-context.mmd / .png
     │   ├── c4-container.mmd / .png
     │   ├── er-diagram.mmd / .png
@@ -167,27 +177,27 @@ Copy the appropriate adapter to your project root:
 
 **For OpenCode:**
 ```bash
-cp adapters/opencode/opencode.jsonc /path/to/your/project/opencode.jsonc
+cp AI/adapters/opencode/opencode.jsonc /path/to/your/project/opencode.jsonc
 ```
 
 **For Claude Code:**
 ```bash
-cp adapters/claude/CLAUDE.md /path/to/your/project/CLAUDE.md
+cp AI/adapters/claude/CLAUDE.md /path/to/your/project/CLAUDE.md
 ```
 
 **For Hermes Agent:**
 ```bash
 # Copy the project context file
-cp adapters/hermes/HERMES.md /path/to/your/project/HERMES.md
+cp AI/adapters/hermes/HERMES.md /path/to/your/project/HERMES.md
 
 # Copy configuration to Hermes config directory
-cp adapters/hermes/config.yaml ~/.hermes/config.yaml
+cp AI/adapters/hermes/config.yaml ~/.hermes/config.yaml
 
 # Copy secrets template and add your OpenRouter API key
-cp adapters/hermes/.env.example ~/.hermes/.env
+cp AI/adapters/hermes/.env.example ~/.hermes/.env
 
 # Copy skills to Hermes skills directory
-cp -r adapters/hermes/skills/sdlc ~/.hermes/skills/
+cp -r AI/adapters/hermes/skills/sdlc ~/.hermes/skills/
 ```
 
 Then start Hermes: `hermes chat`
@@ -209,7 +219,7 @@ The coordinator will:
 
 ## File Reference
 
-### Agents (`agent/`)
+### Agents (`AI/agent/`)
 | File | Agent | Purpose |
 |------|-------|---------|
 | `coordinator.md` | @coordinator | Pipeline driver |
@@ -223,7 +233,7 @@ The coordinator will:
 | `technical-writer.md` | @technical-writer | Documentation |
 | `researcher.md` | @researcher | Research |
 
-### Commands (`command/`)
+### Commands (`AI/command/`)
 | File | Command | Purpose |
 |------|---------|---------|
 | `start.md` | `/start` | Initialize + start pipeline |
@@ -231,7 +241,7 @@ The coordinator will:
 | `docs.md` | `/docs` | Sync documentation |
 | `research.md` | `/research` | Research topics |
 
-### Standards (`standards/`)
+### Standards (`AI/standards/`)
 | Folder | Stacks | Files |
 |--------|--------|-------|
 | `universal/` | All | 5 files |
@@ -241,7 +251,7 @@ The coordinator will:
 | `angular/` | Angular | 3 files |
 | `react/` | React | 3 files |
 
-### Templates (`templates/`)
+### Templates (`AI/templates/`)
 | File | Purpose |
 |------|---------|
 | `idea-intake-template.md` | Structured project intake form |
@@ -250,7 +260,7 @@ The coordinator will:
 | `context-ledger.md` | Session continuity template |
 | `scaffold/` | Project initialization files |
 
-### Adapters (`adapters/`)
+### Adapters (`AI/adapters/`)
 | Folder | AI Tool | File |
 |--------|---------|------|
 | `opencode/` | OpenCode | `opencode.jsonc` |
@@ -274,7 +284,7 @@ The coordinator will:
 
 To add a new tech stack:
 
-1. Create `standards/<stack>/` folder
+1. Create `AI/standards/<stack>/` folder
 2. Add required files:
    - `architecture.md` — Project structure and layering
    - `naming.md` — Naming conventions

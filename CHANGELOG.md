@@ -48,58 +48,58 @@ All notable changes to the AI Agents Skills SDLC Framework.
 - Agent prompts use plain text references (no tool-specific syntax)
 - Standards files are universal markdown
 - Adapters for different AI tools:
-  - `adapters/opencode/opencode.jsonc`
-  - `adapters/claude/CLAUDE.md`
+  - `AI/adapters/opencode/opencode.jsonc`
+  - `AI/adapters/claude/CLAUDE.md`
 
 #### Structural Changes
-- `agent/SDLC Agent/` renamed to `agent/ai-sdlc/`
+- `AI/agent/SDLC AI/agent/` renamed to `AI/agent/ai-sdlc/`
 - Support agents (`technical-writer`, `researcher`) moved outside `ai-sdlc/`
 - Root `opencode.jsonc` removed — use adapters instead
 - All agents now use professional role-based names
 
 ### New Files
-- `standards/universal/project-structure.md`
-- `standards/universal/api-design.md`
-- `standards/dotnet/csharp-conventions.md`
-- `standards/dotnet/efcore-conventions.md`
-- `standards/dotnet/aspnet-conventions.md`
-- `standards/node/architecture.md`
-- `standards/node/naming.md`
-- `standards/node/typescript-conventions.md`
-- `standards/node/express-conventions.md`
-- `standards/python/architecture.md`
-- `standards/python/naming.md`
-- `standards/python/python-conventions.md`
-- `standards/python/django-conventions.md`
-- `standards/python/fastapi-conventions.md`
-- `standards/angular/architecture.md`
-- `standards/angular/naming.md`
-- `standards/angular/angular-conventions.md`
-- `standards/react/architecture.md`
-- `standards/react/naming.md`
-- `standards/react/react-conventions.md`
-- `agent/coordinator.md`
-- `agent/ai-sdlc/solution-architect.md`
-- `agent/ai-sdlc/software-engineer.md`
-- `agent/ai-sdlc/qa-engineer.md`
-- `agent/ai-sdlc/release-engineer.md`
-- `agent/ai-sdlc/auditor.md`
-- `agent/technical-writer.md`
-- `agent/researcher.md`
-- `command/start.md`
-- `command/status.md`
-- `command/docs.md`
-- `command/research.md`
-- `templates/analysis-output-template.md`
-- `adapters/opencode/opencode.jsonc`
-- `adapters/claude/CLAUDE.md`
+- `AI/standards/universal/project-structure.md`
+- `AI/standards/universal/api-design.md`
+- `AI/standards/dotnet/csharp-conventions.md`
+- `AI/standards/dotnet/efcore-conventions.md`
+- `AI/standards/dotnet/aspnet-conventions.md`
+- `AI/standards/node/architecture.md`
+- `AI/standards/node/naming.md`
+- `AI/standards/node/typescript-conventions.md`
+- `AI/standards/node/express-conventions.md`
+- `AI/standards/python/architecture.md`
+- `AI/standards/python/naming.md`
+- `AI/standards/python/python-conventions.md`
+- `AI/standards/python/django-conventions.md`
+- `AI/standards/python/fastapi-conventions.md`
+- `AI/standards/angular/architecture.md`
+- `AI/standards/angular/naming.md`
+- `AI/standards/angular/angular-conventions.md`
+- `AI/standards/react/architecture.md`
+- `AI/standards/react/naming.md`
+- `AI/standards/react/react-conventions.md`
+- `AI/agent/coordinator.md`
+- `AI/agent/ai-sdlc/solution-architect.md`
+- `AI/agent/ai-sdlc/software-engineer.md`
+- `AI/agent/ai-sdlc/qa-engineer.md`
+- `AI/agent/ai-sdlc/release-engineer.md`
+- `AI/agent/ai-sdlc/auditor.md`
+- `AI/agent/technical-writer.md`
+- `AI/agent/researcher.md`
+- `AI/command/start.md`
+- `AI/command/status.md`
+- `AI/command/docs.md`
+- `AI/command/research.md`
+- `AI/templates/analysis-output-template.md`
+- `AI/adapters/opencode/opencode.jsonc`
+- `AI/adapters/claude/CLAUDE.md`
 
 ### Removed Files
-- `agent/SDLC Agent/` directory (replaced by `agent/ai-sdlc/`)
-- `agent/doc-agent.md` (moved to `agent/technical-writer.md`)
-- `agent/learn.md` (moved to `agent/researcher.md`)
-- `command/sdlc-init.md`, `sdlc-brief.md`, `sdlc-start.md`, `sdlc-next.md`, `sdlc-status.md`
-- `command/docs-sync.md`, `wrap-session.md`, `promote-standard.md`, `standards.md`
+- `AI/agent/SDLC AI/agent/` directory (replaced by `AI/agent/ai-sdlc/`)
+- `AI/agent/doc-agent.md` (moved to `AI/agent/technical-writer.md`)
+- `AI/agent/learn.md` (moved to `AI/agent/researcher.md`)
+- `AI/command/sdlc-init.md`, `sdlc-brief.md`, `sdlc-start.md`, `sdlc-next.md`, `sdlc-status.md`
+- `AI/command/docs-sync.md`, `wrap-session.md`, `promote-standard.md`, `standards.md`
 - Root `opencode.jsonc` (use adapters instead)
 
 ### Migration Guide
@@ -107,7 +107,7 @@ All notable changes to the AI Agents Skills SDLC Framework.
 #### For Existing Projects
 1. Copy adapter config to your project root:
    ```bash
-   cp adapters/opencode/opencode.jsonc /your/project/opencode.jsonc
+   cp AI/adapters/opencode/opencode.jsonc /your/project/opencode.jsonc
    ```
 2. Update any references to old agent names in your workflows
 3. Run `/start` to re-initialize with new structure
