@@ -37,7 +37,7 @@ Check `analysis.md` for:
    - API contracts are complete (endpoints, methods, request/response)
 
 4. **Standards Compliance**
-   - Follows loaded standards for:
+   - Follows the standards files handed to you (`project-structure`, `api-design`, each stack's `architecture`) for:
      - Project structure
      - API design (REST conventions, response format)
      - Architecture patterns (stack-specific)
@@ -49,20 +49,10 @@ Check `analysis.md` for:
    - Every NFR-* has corresponding design consideration
    - User stories trace to functional requirements
 
-### Stage 2: Implementation Verification (Automated)
+### Stages 2 and 3 (Automated)
 
-For implementation stage, the automated gate handles verification:
-- Lint: `npm run lint` / `dotnet format` / `flake8`
-- Typecheck: `npm run typecheck` / `mypy`
-- Build: `npm run build` / `dotnet build`
-- You are NOT called for this stage
-
-### Stage 3: Verification Stage (Automated)
-
-For verification stage, the automated gate handles:
-- Tests: `npm test` / `dotnet test` / `pytest`
-- Coverage: Check coverage ≥ 80%
-- You are NOT called for this stage
+Implementation and Verification gates are command-based (see `AI/standards/universal/gates.md`).
+You are NOT called for them.
 
 ## Response Format
 

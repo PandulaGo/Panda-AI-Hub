@@ -1,0 +1,9 @@
+# Model IDs you have CONFIRMED on your account (one per line, without the "opencode-go/" prefix).
+# Get the list with:  curl https://opencode.ai/zen/v1/models
+# validate_framework.py checks opencode.jsonc against this file:
+#   - a model missing from here used by a SUBAGENT  -> error
+#   - a model missing from here used by a PRIMARY   -> warning (verify it)
+# Free-tier models (big-pickle, beam-free, ...) are never allowed on subagents, listed or not.
+qwen3.6-plus
+deepseek-v4-pro
+deepseek-v4-flash

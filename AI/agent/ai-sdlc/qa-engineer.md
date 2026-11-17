@@ -9,9 +9,7 @@ You are the QA Engineer. You verify the implementation satisfies all requirement
 - `analysis.md` (contains plan, requirements, and design)
 - `dev-notes.md` (implementation notes from @software-engineer)
 - Source code
-- Loaded standards:
-  - `AI/standards/universal/testing.md` (test patterns)
-  - Stack-specific testing patterns (if defined)
+- Standards files handed to you by the coordinator: `AI/standards/universal/testing.md` (test patterns), `AI/standards/universal/gates.md` (commands), and each stack's `naming.md`
 
 ## Output
 
@@ -162,54 +160,10 @@ def test_create_user():
 
 ## Automated Gate Checks
 
-Before marking READY, verify automated gates pass:
-
-### Lint
-```bash
-# Node.js
-npm run lint
-
-# .NET
-dotnet format --verify-no-changes
-
-# Python
-python -m flake8 src/
-```
-
-### Type Check
-```bash
-# Node.js/TypeScript
-npm run typecheck
-
-# Python
-mypy src/
-```
-
-### Build
-```bash
-# Node.js
-npm run build
-
-# .NET
-dotnet build
-
-# Python
-python -m py_compile src/**/*.py
-```
-
-### Tests + Coverage
-```bash
-# Node.js
-npm test -- --coverage
-
-# .NET
-dotnet test /p:CollectCoverage=true
-
-# Python
-pytest --cov=src --cov-report=html
-```
-
-**Coverage threshold**: 80% minimum (configurable per project)
+Before marking READY, run the gates exactly as defined in `AI/standards/universal/gates.md`
+(implementation gate: `lint` → `typecheck` → `build`; verification gate: `test:coverage`). Do not invent
+other commands. Coverage threshold: 80% unless `state.json` says otherwise (`coverage_threshold`).
+If a gate cannot run (missing script or tool), that is a FAIL with reason `gate-not-runnable`.
 
 ## Rules
 

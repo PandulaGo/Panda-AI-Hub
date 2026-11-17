@@ -1,4 +1,7 @@
 # Hermes Agent CLI Configuration for AI Agents Skills SDLC Framework
+#
+# EXAMPLE ONLY: this uses OpenRouter and Anthropic model IDs purely as a template.
+# Replace the provider and model IDs with whatever your own account uses.
 # Copy this file to ~/.hermes/config.yaml (or merge relevant sections).
 #
 # This configuration uses OpenRouter as the primary provider.

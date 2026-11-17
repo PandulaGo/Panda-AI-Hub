@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "slug": "<slug>",
+  "stacks": [],
+  "stage": "not_started",
+  "status": "in_progress",
+  "coverage_threshold": 80,
+  "history": [],
+  "open_questions": [],
+  "changes": [],
+  "updated_at": ""
+}

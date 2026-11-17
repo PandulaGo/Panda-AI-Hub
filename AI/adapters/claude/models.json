@@ -1,0 +1,12 @@
+{
+  "_comment": "Claude Code model per agent. Allowed values: opus, sonnet, haiku, fable, inherit (use whatever the main session uses). The auditor deliberately differs from the model that wrote the analysis (solution-architect) so review is never a model agreeing with itself. Edit, then re-run AI/scripts/install_claude.py.",
+  "solution-architect": "opus",
+  "architecture-designer": "sonnet",
+  "auditor": "sonnet",
+  "software-engineer": "sonnet",
+  "ui-engineer": "sonnet",
+  "qa-engineer": "sonnet",
+  "release-engineer": "sonnet",
+  "technical-writer": "haiku",
+  "researcher": "sonnet"
+}

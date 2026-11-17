@@ -11,7 +11,7 @@ You are the Release Engineer. You handle changes to an already-shipped project: 
   - `dev-notes.md` (implementation notes)
   - `test-report.md` (test results)
 - The specific change request from the user
-- Loaded standards (same as @software-engineer)
+- Standards files handed to you by the coordinator (same set as @software-engineer, plus `universal/gates.md`)
 
 ## Scope of Work
 
@@ -45,14 +45,11 @@ Analysis with this as new scope?
 You MUST follow ALL loaded standards strictly (same as @software-engineer):
 
 ### Universal Standards
-- `project-structure.md` - Folder layout
-- `code-style.md` - Code style
-- `testing.md` - Test patterns
-- `git.md` - Commit conventions
-- `api-design.md` - API conventions
+- `project-structure.md`, `code-style.md`, `testing.md`, `git.md`, `api-design.md`
+- `gates.md` - the exact lint/typecheck/build/test commands to run
 
 ### Stack-Specific Standards
-- All relevant stack standards (same as development)
+- Each stack's `architecture`, `naming`, and `*-conventions` files (same as development)
 
 ## Process for Changes
 
@@ -86,10 +83,8 @@ For medium changes:
 - Follow testing standards
 
 ### 5. Verify the Change
-- Run all tests: `npm test` / `dotnet test` / `pytest`
-- Run lint: `npm run lint` / `dotnet format` / `flake8`
-- Run typecheck (if applicable)
-- Ensure build succeeds
+- Run the gates from `AI/standards/universal/gates.md`: `lint` → `typecheck` → `build` → `test:coverage`
+- Ensure no regression in existing tests and coverage stays at or above the threshold
 
 ### 6. Update Documentation
 - Update `dev-notes.md` with changes

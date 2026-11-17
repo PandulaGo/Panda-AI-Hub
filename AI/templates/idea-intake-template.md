@@ -1,7 +1,7 @@
 # Application Idea Intake
 
 > Fill in as many sections as you can. Leave a section blank or write
-> "not sure yet" if you want @planner to make a reasonable call for you
+> "not sure yet" if you want @solution-architect to make a reasonable call for you
 > instead. Answering these directly means Planning and Requirements need
 > far less back-and-forth — and far fewer tokens — than working from
 > open-ended prose, because there's nothing left to infer.
@@ -42,9 +42,13 @@ needs to sync across devices / no persistent storage needed>
 ## Integrations / Third-party APIs
 <Payment processor, auth provider, maps, push notifications, none, etc.>
 
-## Tech Stack Preferences or Constraints
-<Any language/framework you must use or must avoid. "No preference" is
-fine — @designer will choose based on AI/standards/architecture.md.>
+## Technology (required)
+- **Backend technology:** <e.g. .NET, Node, Python/FastAPI, or "none: frontend only">
+- **Frontend technology:** <e.g. Angular, React, or "none: backend only">
+- **Must avoid / other constraints:**
+
+> These are not chosen for you. If a technology has no standards in `AI/standards/`, the run stops until you
+> submit its class and coding standards (`/add-stack`).
 
 ## Non-Functional Requirements
 <Performance expectations, security/compliance needs (e.g. GDPR,

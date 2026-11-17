@@ -58,3 +58,7 @@ node_modules/
 
 # Local storage
 **/storage/
+
+# Backup written by the dashboard before it edits todo.md
+.todo.md.bak
+.idea.md.bak

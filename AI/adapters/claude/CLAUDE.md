@@ -1,117 +1,32 @@
 # AI Agents Skills — Claude Code Configuration
 
-This file configures Claude Code to use the AI Agents Skills SDLC framework.
-Copy this file to your project root as `CLAUDE.md`.
+This project uses the AI Agents Skills SDLC framework. Framework root: `./AI/` in this project if present,
+otherwise `~/.claude/AI/`. Agents and commands are generated from it — do not edit `.claude/agents` or
+`.claude/commands` by hand; edit `AI/` and re-run `python AI/scripts/install_claude.py` (`--global` or `--target .`).
 
-## Agent Configuration
+## How it maps to Claude Code
 
-### SDLC Pipeline Agents
+- **Subagents**: solution-architect, architecture-designer, auditor, software-engineer, ui-engineer, qa-engineer,
+  release-engineer, technical-writer, researcher. Their models are set in `AI/adapters/claude/models.json`.
+- **Commands**: `/start`, `/status`, `/change`, `/docs`, `/research`, `/dashboard`, `/add-stack`.
+- **Coordinator**: the main session. It reads `AI/agent/coordinator.md`, calls stage subagents with the Agent tool,
+  runs the gates in the shell, and asks the Tech Lead for approval after each stage. Subagents cannot ask the user,
+  so they reply `NEEDS-INPUT: <question>` and the coordinator relays it.
 
-#### @coordinator
-Coordinates the SDLC pipeline through Analysis, Implementation, and Verification stages.
-- Mode: Primary agent
-- Reads: `AI/agent/coordinator.md`
-- Never writes code — delegates to stage agents
+## Rules that always apply
 
-#### @solution-architect
-Analyzes requirements and designs solutions (merged planner + requirements + designer).
-- Mode: Subagent
-- Reads: `AI/agent/ai-sdlc/solution-architect.md`
-- Output: `analysis.md` (combined plan + requirements + design)
-- Model: Use your strongest model for architecture decisions
-
-#### @architecture-designer
-Produces C4, ER, and sequence diagrams from finalized requirements.
-- Mode: Subagent
-- Reads: `AI/agent/ai-sdlc/architecture-designer.md`
-- Output: `Docs/diagrams/` (c4-context, c4-container, er-diagram, sequence-*.mmd/.png)
-- Appends diagram references + assumptions + open risks to `analysis.md` Section 3
-- Tools: write, bash (for mmdc rendering)
-Implements the application per the approved design.
-- Mode: Subagent
-- Reads: `AI/agent/ai-sdlc/software-engineer.md`
-- Output: Source code + `dev-notes.md`
-- Must follow all standards in `AI/standards/`
-
-#### @ui-engineer
-Builds consistent Tailwind CSS UI components and pages.
-- Mode: Subagent
-- Reads: `AI/agent/ai-sdlc/ui-engineer.md`
-- Output: Frontend components and pages using shared components and design tokens
-- Enforces UI consistency rules (shared components, design tokens, reusable patterns)
-- Invoked by @software-engineer for frontend work
-Tests the implementation against requirements and design.
-- Mode: Subagent
-- Reads: `AI/agent/ai-sdlc/qa-engineer.md`
-- Output: `test-report.md`
-- Reports bugs, does not fix them
-
-#### @release-engineer
-Handles ongoing changes, bug fixes, and maintenance after initial release.
-- Mode: Subagent
-- Reads: `AI/agent/ai-sdlc/release-engineer.md`
-- Follows same standards as @software-engineer
-- Escalates major changes back to pipeline
-
-#### @auditor
-Strict verification gate between SDLC stages.
-- Mode: Subagent
-- Reads: `AI/agent/ai-sdlc/auditor.md`
-- Returns GATE: PASS or GATE: FAIL with numbered issues
-- Never softens FAIL into PASS
-
-### Support Agents
-
-#### @technical-writer
-Maintains as-built architecture docs and session continuity ledger.
-- Mode: Primary agent
-- Reads: `AI/agent/technical-writer.md`
-- Two responsibilities:
-  1. Architecture & API reference (after pipeline stages)
-  2. Session continuity ledger (via /docs)
-
-#### @researcher
-Research and learning assistant.
-- Mode: Primary agent
-- Reads: `AI/agent/researcher.md`
-- No write access, no standards loaded
-- Uses webfetch for research
-- Can promote learnings to standards via /research promote
-
-## Standards
-
-### Universal Standards (loaded for every project)
-- `AI/standards/universal/project-structure.md`
-- `AI/standards/universal/code-style.md`
-- `AI/standards/universal/testing.md`
-- `AI/standards/universal/git.md`
-- `AI/standards/universal/api-design.md`
-
-### Stack-Specific Standards (loaded based on --stack flag)
-- **dotnet/**: architecture, naming, csharp-conventions, efcore-conventions, aspnet-conventions
-- **node/**: architecture, naming, typescript-conventions, express-conventions
-- **python/**: architecture, naming, python-conventions, django-conventions, fastapi-conventions
-- **angular/**: architecture, naming, angular-conventions
-- **react/**: architecture, naming, react-conventions
-
-## Commands
-
-| Command | Agent | Description |
-|---------|-------|-------------|
-| `/start --stack <stacks> <idea>` | @coordinator | Initialize + brief + start pipeline |
-| `/status [advance\|redo\|history]` | @coordinator | Show pipeline status, optionally advance |
-| `/docs [arch\|session]` | @technical-writer | Sync architecture + session ledger |
-| `/research <topic>` | @researcher | Research topics, view/promote standards |
+- Paths starting with `AI/` are in the framework; project artifacts live in `Docs/ai-sdlc/<slug>/`.
+- Standards are loaded per agent as defined in `AI/standards/README.md` (loading matrix). Never load a whole
+  stack folder for every agent. `researcher` never loads standards.
+- Automated gate commands come only from `AI/standards/universal/gates.md`.
+- `state.json` (schema: `AI/templates/state-schema.md`) is written only by the coordinator.
+- Task IDs and requirement IDs are permanent; removed items are marked, never renumbered.
 
 ## Workflow
 
-1. Run `/start --stack dotnet,angular Build a user management system`
-2. @coordinator validates stacks, creates scaffold, starts pipeline
-3. @solution-architect produces `analysis.md`
-4. @auditor verifies analysis → Tech Lead reviews
-5. @software-engineer implements code + `dev-notes.md`
-6. Automated gate (lint/typecheck/build) → Tech Lead reviews
-7. @qa-engineer produces `test-report.md`
-8. Automated gate (tests + coverage) → Tech Lead reviews
-9. @technical-writer syncs documentation
-10. Pipeline complete — @release-engineer handles ongoing changes
+1. `/start Build a user management system` (you are asked for the backend and frontend technologies; any technology without standards stops the run until you submit them with `/add-stack`)
+2. Analysis → auditor gate (1 automatic retry) → you review
+3. Implementation → lint/typecheck/build gate → you review
+4. Verification → test:coverage gate → you review
+5. technical-writer syncs docs
+6. `/change <description>` for later changes; `/dashboard` for the live status page

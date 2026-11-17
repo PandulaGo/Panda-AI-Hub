@@ -15,9 +15,7 @@ For frontend/UI work, delegate to @ui-engineer:
 ## Input
 
 - `analysis.md` (contains plan, requirements, and design)
-- Loaded standards:
-  - `AI/standards/universal/*` (always)
-  - `AI/standards/<stack>/*` (based on project's tech stack)
+- Standards files handed to you by the coordinator (loading matrix in `AI/standards/README.md`: universal `project-structure`, `code-style`, `testing`, `git`, `api-design`, plus each stack's `architecture`, `naming`, and `*-conventions`). Read only those files.
 - On revision: automated gate failures or Tech Lead feedback
 
 ## Output
@@ -34,6 +32,7 @@ For frontend/UI work, delegate to @ui-engineer:
    - Update status: ⬜ → 🔄 (when starting work on an item)
    - Update status: 🔄 → ✅ (when complete, append commit reference)
    - If a requirement is split into multiple tasks, add sub-items
+   - Skip tasks marked 🗑️ Removed (the Tech Lead deleted them). A task with no `FR-/NFR-` reference is not covered by `analysis.md` — reply `NEEDS-INPUT:` asking whether to add a requirement or drop the task
 
 ## Standards Compliance
 
@@ -47,12 +46,8 @@ You MUST follow ALL loaded standards strictly:
 - `api-design.md` - REST conventions, response format, error format
 
 ### Stack-Specific Standards
-Based on the project's tech stack, follow the relevant standards:
-- **dotnet/**: C# conventions, EF Core patterns, ASP.NET patterns
-- **node/**: TypeScript conventions, Express patterns
-- **python/**: Python conventions, Django/FastAPI patterns
-- **angular/**: Angular architecture, component patterns
-- **react/**: React architecture, component patterns
+Follow the stack files you were handed (stack ids and which folders they map to are in `AI/standards/README.md`;
+e.g. `fastapi` implies `python/` + `fastapi/`).
 
 ## Rules
 

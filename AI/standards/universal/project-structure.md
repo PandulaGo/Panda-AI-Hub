@@ -6,31 +6,26 @@ All projects follow this consistent structure:
 
 ```
 project-root/
-├── AGENTS.md                  # Global instructions (auto-discovered)
-├── opencode.jsonc             # OpenCode config (copy from AI/adapters/)
-├── CLAUDE.md                  # Claude config (copy from AI/adapters/)
-├── HERMES.md                  # Hermes config (copy from AI/adapters/)
-├── AI/                        # Framework internals
-│   ├── agent/                 # Agent definitions
-│   ├── command/               # Slash commands
-│   ├── standards/             # Coding standards
-│   ├── templates/             # Document templates
-│   └── adapters/              # Tool-specific configs
+├── AI/                        # Framework — ONLY in a project-local install (copy/submodule);
+│                              #   with the global install it lives in the OpenCode config folder
+├── CLAUDE.md / AGENTS.md / HERMES.md   # Tool context file (project-local install only); the OpenCode one lives in AI/adapters/opencode/AGENTS.md and is copied here
+├── opencode.jsonc             # OpenCode config (project-local install only)
+├── .gitignore / .dockerignore # Created by /start from AI/templates/scaffold/
 ├── Backend/                   # Backend application code
-├── Frontend/                   # Frontend application code
-├── Tests/                      # Test projects/suites
+├── Frontend/                  # Frontend application code
+├── Tests/                     # Test projects/suites
 │   ├── Unit/
 │   ├── Integration/
 │   └── E2E/
-├── Scripts/                    # Utility scripts (build, deploy, etc.)
-├── Configurations/             # Environment configs
-│   ├── .env
+├── Scripts/                   # Utility scripts (build, deploy, etc.)
+├── Configurations/            # Environment configs
+│   ├── .env                   # git-ignored; never commit secrets
 │   ├── appsettings.backend.json
 │   └── appsettings.frontend.json
-└── Docs/                       # Project documentation
+└── Docs/                      # Project documentation
     ├── architecture-and-api-reference.md
     ├── context-ledger.md
-    ├── diagrams/                # Architecture diagrams (C4, ER, sequence)
+    ├── diagrams/              # Architecture diagrams (C4, ER, sequence)
     │   ├── c4-context.mmd / .png
     │   ├── c4-container.mmd / .png
     │   ├── er-diagram.mmd / .png
@@ -42,7 +37,7 @@ project-root/
             ├── todo.md
             ├── dev-notes.md
             ├── test-report.md
-            └── state.json
+            └── state.json     # schema: AI/templates/state-schema.md
 ```
 
 ## Rules

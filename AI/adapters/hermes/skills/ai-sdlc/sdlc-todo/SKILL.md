@@ -52,13 +52,15 @@ The to-do list is stored at `Docs/ai-sdlc/<slug>/todo.md`:
 ```markdown
 # To-Do List — <project-slug>
 
-| # | Item | Priority | Status |
-|---|------|----------|--------|
-| 1 | Implement user registration endpoint | 🔴 High | ⬜ Not Started |
-| 2 | Implement login with JWT | 🔴 High | 🔄 In Progress |
-| 3 | Add role-based access control | 🟡 Medium | ⬜ Not Started |
-| 4 | Write unit tests for auth service | 🟡 Medium | ✅ Done |
-| 5 | Add password reset flow | 🟢 Low | ⬜ Not Started |
+| ID | Requirement | Item | Priority | Status |
+|----|-------------|------|----------|--------|
+| T-1 | FR-1 | Implement user registration endpoint | 🔴 High | ⬜ Not Started |
+| T-2 | FR-2 | Implement login with JWT | 🔴 High | 🔄 In Progress |
+| T-3 | FR-3 | Add role-based access control | 🟡 Medium | ⬜ Not Started |
+| T-4 | FR-1 | Write unit tests for auth service | 🟡 Medium | ✅ Done |
+| T-5 | FR-4 | Add password reset flow | 🟢 Low | ⬜ Not Started |
+
+IDs (`T-n`) are permanent — never renumber. A deleted task keeps its ID and is marked `Removed`.
 ```
 
 ### Priority Levels
@@ -132,7 +134,7 @@ To-Do Progress: 3/12 done
 ## Auto-Generation Rules (Stage 1)
 
 When `@solution-architect` finalizes requirements:
-1. Each `FR-*` requirement becomes a to-do item
+1. Each `FR-*` requirement becomes one or more to-do items with permanent IDs `T-1`, `T-2`, ...
 2. Item description = FR title/description (concise)
 3. Priority derived from:
    - NFR references (if FR links to performance/security NFR → High)
@@ -168,9 +170,9 @@ When `@qa-engineer` verifies:
 ## Verification
 
 - todo.md exists at `Docs/ai-sdlc/<slug>/todo.md`
-- Table format is correct (4 columns: #, Item, Priority, Status)
+- Table format is correct (5 columns: ID, Requirement, Item, Priority, Status)
 - Priority uses correct emoji (🔴/🟡/🟢)
 - Status uses correct emoji (⬜/🔄/✅)
-- Items are numbered sequentially starting from 1
+- IDs are `T-n`, unique, and never renumbered
 - After auto-generation, item count matches FR-* count
 - Status updates preserve table formatting

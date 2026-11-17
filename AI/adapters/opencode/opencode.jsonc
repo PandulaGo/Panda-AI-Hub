@@ -2,24 +2,38 @@
   "$schema": "https://opencode.ai/config.json",
 
   // ---------------------------------------------------------------------
-  // Global defaults. These apply to any agent that doesn't set its own
-  // "model". Copy this file to your project root as opencode.jsonc.
-  // ---------------------------------------------------------------------
-  "model": "opencode-go/deepseek-v4-pro",
-  "small_model": "opencode-go/deepseek-v4-flash",
-
-  // Global instructions — loaded into EVERY agent.
-  "instructions": [],
-
-  // ---------------------------------------------------------------------
-  // Provider / model setup
+  // INSTALL (see README "Install"):
+  //   Recommended (global, one copy for every project):
+  //     copy this file AND the whole AI/ folder into your global OpenCode
+  //     config folder, side by side:
+  //       <global-config>/opencode.jsonc
+  //       <global-config>/AI/...
+  //   Alternative (project-local, pinned per project):
+  //     put opencode.jsonc and AI/ in the project root.
+  //   The {file:./AI/...} paths below are relative to this file, so both work.
+  //   If you already have a global opencode.jsonc, merge the "agent" block in.
   //
-  // BEFORE FIRST RUN: confirm the exact model IDs your account can see:
+  // RULE FOR EDITING THIS FILE — free-tier models can't be subagents:
+  //   OpenCode's free-tier models (e.g. big-pickle, beam-free) can only be
+  //   the agent you talk to directly. Any agent with "mode": "subagent"
+  //   (or one the coordinator calls as @agent) MUST use a paid model.
+  //   Run  python AI/scripts/validate_framework.py  after every edit.
+  //
+  // BEFORE FIRST RUN: confirm the model IDs your account can see:
   //   curl https://opencode.ai/zen/v1/models
+  // and store the IDs you confirmed in AI/scripts/models.txt (one per line)
+  // so the validator can check this file against them.
   //
   // Set your key via environment variable, never inline here:
   //   OPENCODE_GO_API_KEY=your-go-subscription-key
   // ---------------------------------------------------------------------
+  "model": "opencode-go/deepseek-v4-pro",
+  "small_model": "opencode-go/deepseek-v4-flash",
+
+  // Global instructions — loaded into EVERY agent. Keep empty; the
+  // coordinator hands each agent only the standards it needs.
+  "instructions": [],
+
   "provider": {
     "opencode-go": {}
   },
@@ -30,7 +44,9 @@
       "model": "opencode-go/beam-free"
     },
 
-    // ----- SDLC Pipeline Agents ----------------------------------------
+    // ===== PRIMARY agents (you talk to these directly: free models OK) ====
+    // Models below are unverified for your account — confirm via the curl
+    // above; if one is missing, big-pickle is a known-good primary.
 
     // Coordinator — drives the pipeline
     "coordinator": {
@@ -39,68 +55,84 @@
       "prompt": "{file:./AI/agent/coordinator.md}"
     },
 
-    // Solution Architect — Analysis stage (plan + requirements + design)
+    // Researcher — research and learning (no standards, no write access)
+    "researcher": {
+      "mode": "primary",
+      "model": "opencode-go/beam-free",
+      "prompt": "{file:./AI/agent/researcher.md}",
+      "tools": { "write": false, "edit": false, "bash": false, "webfetch": true }
+    },
+
+    // ===== SUBAGENTS (called by the coordinator: PAID models only) =======
+    // Proven subagent-safe on the Go plan: qwen3.6-plus, deepseek-v4-pro,
+    // deepseek-v4-flash. If a third paid model is confirmed, you can give a
+    // stage its own model — never a free-tier one.
+
+    // Solution Architect — Analysis (plan + requirements + design) on Qwen
     "solution-architect": {
       "mode": "subagent",
       "model": "opencode-go/qwen3.6-plus",
       "prompt": "{file:./AI/agent/ai-sdlc/solution-architect.md}",
-      "tools": { "write": true, "edit": false, "bash": false }
+      "tools": { "write": true, "edit": true, "bash": false }
     },
 
-    // Architecture Designer — Architecture diagrams (C4, ER, sequence)
+    // Architecture Designer — C4 / ER / sequence diagrams (bash for mmdc)
     "architecture-designer": {
       "mode": "subagent",
-      "model": "opencode-go/big-pickle",
+      "model": "opencode-go/deepseek-v4-pro",
       "prompt": "{file:./AI/agent/ai-sdlc/architecture-designer.md}",
       "tools": { "write": true, "edit": false, "bash": true }
     },
 
-    // Software Engineer — Implementation stage
-    "software-engineer": {
-      "mode": "subagent",
-      "model": "opencode-go/big-pickle",
-      "prompt": "{file:./AI/agent/ai-sdlc/software-engineer.md}",
-      "tools": { "write": true, "edit": true, "bash": true }
-    },
-
-    // UI Engineer — Consistent Tailwind CSS UI components and pages
-    "ui-engineer": {
-      "mode": "subagent",
-      "model": "opencode-go/big-pickle",
-      "prompt": "{file:./AI/agent/ai-sdlc/ui-engineer.md}",
-      "tools": { "write": true, "edit": true, "bash": true }
-    },
-
-    // QA Engineer — Verification stage
-    "qa-engineer": {
-      "mode": "subagent",
-      "model": "opencode-go/deepseek-v4.1-flash",
-      "prompt": "{file:./AI/agent/ai-sdlc/qa-engineer.md}",
-      "tools": { "write": true, "edit": true, "bash": true }
-    },
-
-    // Release Engineer — Maintenance stage
-    "release-engineer": {
-      "mode": "subagent",
-      "model": "opencode-go/beam-free",
-      "prompt": "{file:./AI/agent/ai-sdlc/release-engineer.md}",
-      "tools": { "write": true, "edit": true, "bash": true }
-    },
-
-    // Auditor — Verification gate for Analysis stage
+    // Auditor — Analysis gate. Different model family from the author
+    // (Qwen) so review is never a model agreeing with itself.
     "auditor": {
       "mode": "subagent",
-      "model": "opencode-go/beam-free",
+      "model": "opencode-go/deepseek-v4-pro",
       "prompt": "{file:./AI/agent/ai-sdlc/auditor.md}",
       "tools": { "write": false, "edit": false, "bash": false }
     },
 
-    // ----- Support Agents -----------------------------------------------
+    // Software Engineer — Implementation
+    "software-engineer": {
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4-pro",
+      "prompt": "{file:./AI/agent/ai-sdlc/software-engineer.md}",
+      "tools": { "write": true, "edit": true, "bash": true }
+    },
 
-    // Technical Writer — Documentation sync
+    // UI Engineer — consistent Tailwind CSS components and pages
+    "ui-engineer": {
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4-pro",
+      "prompt": "{file:./AI/agent/ai-sdlc/ui-engineer.md}",
+      "tools": { "write": true, "edit": true, "bash": true }
+    },
+
+    // QA Engineer — Verification (cheaper model: test generation is routine)
+    "qa-engineer": {
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4-flash",
+      "prompt": "{file:./AI/agent/ai-sdlc/qa-engineer.md}",
+      "tools": { "write": true, "edit": true, "bash": true }
+    },
+
+    // Release Engineer — Maintenance (/change)
+    "release-engineer": {
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4-pro",
+      "prompt": "{file:./AI/agent/ai-sdlc/release-engineer.md}",
+      "tools": { "write": true, "edit": true, "bash": true }
+    },
+
+    // ===== BOTH: you run /docs directly AND the coordinator calls it ======
+    // "all" = usable as a primary and as a subagent, so it needs a paid
+    // model (the coordinator calls @technical-writer after Verification
+    // and after /change). bash is "ask" because ledger updates need
+    // read-only git inspection (status/log/diff).
     "technical-writer": {
-      "mode": "primary",
-      "model": "opencode-go/beam-free",
+      "mode": "all",
+      "model": "opencode-go/deepseek-v4-flash",
       "temperature": 0.2,
       "permission": {
         "read": "allow",
@@ -108,14 +140,6 @@
         "bash": "ask"
       },
       "prompt": "{file:./AI/agent/technical-writer.md}"
-    },
-
-    // Researcher — Research and learning
-    "researcher": {
-      "mode": "primary",
-      "model": "opencode-go/beam-free",
-      "prompt": "{file:./AI/agent/researcher.md}",
-      "tools": { "write": false, "edit": false, "bash": false, "webfetch": true }
     }
   }
 }
